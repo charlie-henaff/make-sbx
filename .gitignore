@@ -1,0 +1,8 @@
+# Ignore everything
+*
+
+# Keep repository files
+!.gitignore
+!.env.example
+!README.md
+!Makefile
