@@ -2,38 +2,47 @@
 
 A simple starting point to set up `sbx` environments with `make` for your future projects without reconfiguring everything each time.
 
+```ansi
+[33mEnvironment & Policy[0m
+  agents             List configured sandboxes from .env
+  status             Show sandbox and policy status
+  rm                 Remove configured sandboxes (or one target: make rm <name>)
+
+[36mAgent Execution[0m
+  stop               Stop all configured sandboxes
+  sbx                Open the sbx interactive interface
+
+  [1;34m[claude][0m
+    run claude         Launch claude sandbox
+    bash claude        Open bash in claude sandbox
+
+  [1;34m[codex][0m
+    run codex          Launch codex sandbox
+    bash codex         Open bash in codex sandbox
+
+[32mHelp[0m
+  help               Display this help message
+```
+
 ## Requirements
 
 - **Docker Sandboxes (`sbx`)**: install the `sbx` CLI using the [Docker Sandboxes installation guide](https://docs.docker.com/ai/sandboxes/install/).
 - **GNU Make (`make`)**: available by default on most Unix-like systems; see the [GNU Make project page and manual](https://www.gnu.org/software/make/) for download and setup details.
 
-## What Is This Repository For?
-
-This repository gives you a clean, reusable setup so you can start new projects quickly with a consistent way to prepare and run `sbx` environments.
-
-It helps you:
-- Keep your configuration organized in one place alongside `.env`.
-- Set up one or several environments (for different agents or parallel runs).
-- Reuse the same workflow across future projects.
-
 ## Setting Up Your Configuration
 
-1. **Duplicate `.env.example`**: copy `.env.example` to `.env` on your machine so you can adapt the settings locally without changing the shared template.
-2. **Define your environments**: add one or more environment blocks in `.env` (for example, per agent or for running multiple instances side by side).
-3. **Set the tool and working folder**: choose which agent to use and which project folder acts as the workspace.
-4. **Configure network and runtime options**: allow only the network endpoints needed (such as a local model server), pass environment settings, and add extra launch options when needed.
+Copy `.env.example` to `.env`. Each sandbox is defined using a `SBX_<NAME>_*` prefix, allowing you to configure the target agent, local workspace path, allowed network hosts, mounted directories, ports, and environment variables.
+
+All supported variables and examples are documented directly inside `.env.example`.
 
 ## Network Policy & Proxy Inspection
 
-The default policy preset is `deny-all`, blocking all outbound traffic except the target agent's default hosts (e.g., `api.anthropic.com` for Claude), which are allowed automatically.
+The default policy preset is `deny-all`. Because local `sbx` environments do not yet support scoping a baseline policy to a single sandbox (unlike `sbx` cloud), this `deny-all` rule is initialized globally across your entire local `sbx` environment, blocking all outbound traffic.
+
+Depending on the agent, Docker Sandboxes may still pre-configure default allowed hosts (e.g., `api.anthropic.com` for Claude), which you can block afterward if needed.
 
 To manage allowed endpoints, including blocking those default hosts or approving new local and external ones, open the interactive interface (`make sbx`), switch to the **Network** tab (`n`), and keep only the connections you trust.
 
 ## Running Your Agents
 
 Run `make` to list the runnable agents under the ***agent execution*** section, then run the one you need.
-
-## Good Habits for Future Projects
-
-- **Keep `.env.example` clean**: update it when your setup pattern evolves, without putting secrets or personal machine details in it.
-- **Reuse this base**: copy it into new projects to get up and running faster.
